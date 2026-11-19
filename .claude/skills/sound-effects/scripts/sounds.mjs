@@ -13,7 +13,7 @@
 export const SR = 48000;
 const TAU = Math.PI * 2;
 
-// ---- THƯ VIỆN: mỗi tiếng gắn với một loại sự kiện hình (xem references/sounds.md) ----
+// ---- THƯ VIỆN: mỗi tiếng gắn với một loại sự kiện hình (xem references/library.md) ----
 export const LIB = {
   click:   { use: 'con trỏ nhấn, bấm nút', len: 0.06, gain: 0.345, lufs: -36, layers: [
              { osc: 'sine', f: [1700, 1700], env: { type: 'perc', a: 0.0005, d: 130 } },

@@ -66,22 +66,7 @@ Kiểm tra mọi điểm cắt bằng một strip tại cut-0.05, cut-0.02, cut,
   bằng nhau = thiếu font. Font hệ thống đã cài trên máy dùng được; tên `system-ui` không đáng tin.
 
 ## 6. Bảng ghép hình–âm
-Tiếng hiệu ứng giao diện (click, pop, whoosh, thump và 8 tiếng khác, tiếng tự thiết kế, kiểm tra hình ↔ tiếng)
-thuộc **skill `sound-effects`**. Bảng dưới là các nhạc cụ trong `synth.mjs` dùng cho **bài nhạc** (giữ tối giản,
-không pad chung chung).
-Bảng dưới là các nhạc cụ trong `synth.mjs`, dùng khi cần thêm màu cho bài nhạc (giữ tối giản, không pad chung chung).
-| Sự kiện hình | Âm thanh |
-|---|---|
-| cắt cảnh / vào cảnh | `impact` + kick trên phách mạnh |
-| quét, đẩy vào, lia, rời cảnh | `whoosh` kết thúc đúng điểm cắt |
-| phần tử bật ra | `blip(f0, f1)`, cao dần theo từng phần tử |
-| lò xo / nảy | `boing` |
-| vẽ đường hay path | `zip` |
-| nhấn/nhả chuột, đặt điểm neo, gõ phím | `click(tần số, độ tắt)` (gõ phím = 30–40 click cách nhau ~0,02 s) |
-| nét/kích thước phình to | `wub` |
-| gợn sóng qua nhiều vật thể | 8 tiếng `pluck` nhanh theo arpeggio, cách nhau 0,03 s, rải trái–phải |
-| dồn vào drop | `riser` (1 ô nhịp) + chuỗi clap (8 clap, nốt móc kép, to dần) |
-| cảnh kết | impact + kick + hợp âm pluck ngân (độ tắt 1,4) + pad |
+Đã chuyển sang skill `motion-audio` (mục "Nhạc cụ trong synth.mjs"); tiếng hiệu ứng giao diện thuộc skill `sound-effects`.
 
 ## 7. Những lỗi đã gặp (và cách sửa)
 - **Bản mix câm (-inf LUFS)**: một nhạc cụ đọc `s.lp` trước khi gán → NaN lan khắp nơi. Luôn viết

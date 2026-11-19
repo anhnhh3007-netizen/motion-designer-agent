@@ -40,7 +40,7 @@ Cần rút ra gì, và lấy từ đâu:
 | Chữ vào/ra | các khung liên tiếp | theo từng chữ cái / từng từ / cả dòng; trồi qua mặt nạ, trượt, phóng, tự gõ, mờ dần vào; cảm giác easing (lò xo gọn hay ease chậm); ra = đảo ngược, cắt, wipe |
 | Ngữ pháp âm thanh | `audio` tempo, `cutsOnBeatOrHalfBeat` | tempo, cắt có trên phách không, có tiếng nhấn khi lộ chữ/hình không |
 
-Ánh xạ mỗi phát hiện sang một kỹ thuật studio này dựng được (từ vựng trong craft.md: tham số lò xo,
+Ánh xạ mỗi phát hiện sang một kỹ thuật studio này dựng được (từ vựng trong `motion-scenes/references/craft.md`: tham số lò xo,
 so le, trồi qua mặt nạ, track(), đẩy vào, chuyển cảnh nuốt màn hình, match cut, độ đậm hạt). Nếu thứ
 gì đó không dựng thuyết phục được trên canvas (cảnh quay thật, render 3D có ánh sáng thật), nói rõ
 bạn sẽ thay bằng gì.
@@ -95,7 +95,7 @@ bất kỳ dòng code nào**. Sửa kế hoạch thì rẻ; sửa một video đ
 agent ngầm, kết thúc lượt ở đây với hai file làm báo cáo.
 
 ## Bước 5. Sau khi được OK
-Làm như bình thường (bước 2–7 trong SKILL.md), với hai thay đổi:
+Làm như bình thường: `motion-create` bước 2 (dựng khung) → `motion-scenes` → `motion-audio` → `sound-effects` → `motion-critique` → `motion-render`, với hai thay đổi:
 - Token lấy từ style guide (bảng màu, font, độ đậm hạt, tham số lò xo), không lấy từ mẫu template.
 - Tự chấm: chấm **đúng thương hiệu thành đúng phong cách**. Đặt contact sheet của video mẫu cạnh
   sheet của mình (cùng bước 0,5 s: `contact.mjs <trang> --step 0.5 --offset 0`) và so bảng màu, chữ,

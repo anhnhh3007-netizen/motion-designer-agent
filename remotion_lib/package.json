@@ -1,0 +1,19 @@
+{
+  "name": "remotion-lib",
+  "private": true,
+  "description": "Thư viện Remotion dùng chung cho mọi video của Motion studio (motion-remotion). Mỗi video nối node_modules của nó về đây.",
+  "dependencies": {
+    "@remotion/cli": "4.0.544",
+    "@remotion/google-fonts": "4.0.544",
+    "@remotion/media": "4.0.544",
+    "@remotion/motion-blur": "4.0.544",
+    "@remotion/transitions": "4.0.544",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.544"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "@types/react": "19.3.0"
+  }
+}

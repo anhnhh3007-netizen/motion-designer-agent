@@ -59,6 +59,10 @@ Các file: `sounds.mjs` (thư viện + bộ máy công thức tiếng), `autosou
    `<tên>_sfx.mp4` ở −14 LUFS. Gửi kèm bảng hình ↔ tiếng. Nói rõ đã kiểm tra bằng số đo và thời điểm, **chưa nghe
    thử** (Claude không nghe được), và mời người dùng chỉ ra tiếng nào chưa hợp để chỉnh.
 
+## Bước tiếp (khi chạy trong quy trình Motion studio)
+Đây là bước sau `motion-audio` (hoặc bước 7 của `motion-voiceover`). Khi `sound_report.md` hết cảnh báo, nạp
+`motion-critique`. Dùng riêng cho một file MP4 bất kỳ thì giao như bước 6 ở trên là xong.
+
 ## Giới hạn
 - Máy chỉ "thấy" chuyển động, không hiểu nghĩa: cú bấm, gõ chữ, số chạy phải khai báo.
 - Vật rất nhỏ (con trỏ nhỏ, nút phóng nhẹ) có thể không thấy trên lưới 64×36: khai báo kèm `cause`.
