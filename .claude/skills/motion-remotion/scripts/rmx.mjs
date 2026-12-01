@@ -4,16 +4,21 @@
 //   node $R/rmx.mjs init <tên> [--w 1920 --h 1080 --fps 60 --dur 15 --bpm 120]
 //        dựng project Remotion tối thiểu (KHÔNG có thiết kế nào), nối node_modules dùng chung, tạo out/<tên>/
 //        và <tên>_music.mjs (nhạc tổng hợp bằng code, motion-audio)
-//   node $R/rmx.mjs sync <tên>
+//   node $R/rmx.mjs sync <tên> [--no-remap]
 //        out/<tên>/{vo.json, transcript.json, beats.json} -> src/timing.gen.ts (+ cập nhật dur trong src/film.json)
+//        có vo.json của vo_place.py: transcript.json tính theo giây của vo_goc.wav, mỗi từ được dời theo cụm chứa nó
+//        (chunks[].src -> word_at) để khớp audio/vo.wav; --no-remap khi transcript.json đã tính trên vo.wav
 //   node $R/rmx.mjs contact <tên> [--times a,b,c] [--step s] [--offset s] [--phone] [--out tên] [--cols n] [--tile px]
 //        giống contact.mjs của studio: contact.png (mỗi phách) / strip.png (--times) / phone.png (--phone)
+//        mọi sheet ghi vào out/<tên>/review/ (ảnh tạm ở review/frames/, bị xoá mỗi lần chụp)
 //        --video <file.mp4>: lấy khung từ chính file đã render (bản nháp / bản cuối) thay vì render lại
 //   node $R/rmx.mjs cues <tên>
 //        src/cues.ts (mảng cue, giây) -> out/<tên>/cues_decl.json cho sfx.mjs
-//   node $R/rmx.mjs render <tên> [--draft] [--no-audio] [--no-auto] [--music-vol 0.8] [--sfx-vol 1.0]
+//   node $R/rmx.mjs render <tên> [--draft] [--no-audio] [--no-auto] [--music-vol 0.8] [--sfx-vol 1.0] [--vo-vol 1] [--lufs -13.5]
+//        có audio/vo.wav: các mức âm chuyển nguyên cho mix_vo.mjs (mặc định của nó: nhạc 0.55, SFX 0.4)
 //        remotion render --muted -> out/<tên>/silent.mp4 ; cues -> sfx.mjs ; trộn (mix_vo.mjs nếu có audio/vo.wav,
-//        không thì nhạc + SFX về -14 LUFS) ; check.mjs. --draft: 30 fps, ra out/<tên>/<tên>_nhap.mp4
+//        không thì nhạc + SFX về -14 LUFS) ; check.mjs ; rồi chuyển video vào out/<tên>/review/:
+//        <tên>.mp4 (bản cuối) hoặc <tên>_nhap.mp4 (--draft, 30 fps) + silent.mp4
 // Xem trước: `npx remotion studio --no-open` (chạy nền) -> URL cho người dùng kéo thanh thời gian ở điểm dừng khung chính.
 //
 // Biến môi trường: REMOTION_MODULES (mặc định ~/.motion-studio/remotion_lib/node_modules)
@@ -82,6 +87,13 @@ if (CMD === 'sync') {
     WORDS = arr.map((w) => ({ text: w.text ?? w.word, start: +(w.start ?? w.startMs / 1000), end: +(w.end ?? w.endMs / 1000) })).filter((w) => w.text && isFinite(w.start));
     got.push(`transcript.json (${WORDS.length} từ)`);
   }
+  // giọng đã đặt bằng vo_place.py: dời từng từ từ giây của vo_goc.wav sang timeline của vo.wav
+  const placed = CHUNKS.filter((c) => Array.isArray(c.src) && isFinite(c.word_at));
+  if (WORDS.length && placed.length && !flag('no-remap')) {
+    const shift = (t) => { let c = placed[0]; for (const x of placed) if (x.src[0] - 0.05 <= t) c = x; return c.word_at - c.src[0]; };
+    WORDS = WORDS.map((w) => { const d = shift(w.start); return { text: w.text, start: +(w.start + d).toFixed(3), end: +(w.end + d).toFixed(3) }; });
+    got[got.length - 1] += ', đã dời theo vo.json';
+  }
   if (existsSync(`${DIR}/beats.json`)) { const b = readJSON(`${DIR}/beats.json`); BEATS = { bpm: b.bpm || 0, beats: b.beats || [], downbeats: b.downbeats || [], hits: b.hits || [] }; got.push('beats.json'); }
   const AUDIO = ['vo.wav', 'music.wav', 'sfx.wav'].filter((f) => existsSync(`${DIR}/audio/${f}`));
   if (AUDIO.length) got.push(`audio: ${AUDIO.join(', ')}`);
@@ -131,7 +143,7 @@ if (CMD === 'contact') {
   const last = Math.round(dur * F.fps) - 1;
   const frames = times.map((t) => Math.min(last, Math.max(0, Math.round(t * F.fps))));
   const uniq = [...new Set(frames)];
-  const FR = `${DIR}/frames`; rmSync(FR, { recursive: true, force: true }); mkdirSync(FR, { recursive: true });
+  const RV = `${DIR}/review`, FR = `${RV}/frames`; rmSync(FR, { recursive: true, force: true }); mkdirSync(FR, { recursive: true });
   if (opt('video')) {
     // từ chính file đã mã hoá (bản nháp / bản cuối): đúng thứ người xem sẽ thấy
     if (!existsSync(opt('video'))) die(`không thấy ${opt('video')}`);
@@ -143,8 +155,8 @@ if (CMD === 'contact') {
     frames.forEach((fr, i) => { const src = byFrame.get(fr); if (!src) die(`thiếu ảnh khung ${fr}`); copyFileSync(`${FR}/${src}`, `${FR}/f${String(i).padStart(3, '0')}.png`); });
   }
   const rows = Math.ceil(times.length / cols);
-  execFileSync(ffmpeg, ['-y', '-loglevel', 'error', '-i', `${FR}/f%03d.png`, '-vf', `scale=${tile}:-1,tile=${cols}x${rows}:padding=6:color=white`, '-frames:v', '1', `${DIR}/${name}.png`]);
-  console.log(`${DIR}/${name}.png  (${cols} cols, row-major)  t = ${times.join(' ')}`);
+  execFileSync(ffmpeg, ['-y', '-loglevel', 'error', '-i', `${FR}/f%03d.png`, '-vf', `scale=${tile}:-1,tile=${cols}x${rows}:padding=6:color=white`, '-frames:v', '1', `${RV}/${name}.png`]);
+  console.log(`${RV}/${name}.png  (${cols} cols, row-major)  t = ${times.join(' ')}`);
   process.exit(0);
 }
 
@@ -166,7 +178,7 @@ if (CMD === 'render') {
   try { node(join(X, 'sfx.mjs'), sfxArgs); } catch { console.warn('sfx.mjs không tạo được audio/sfx.wav — trộn không có SFX'); }
 
   const MUSIC = `${DIR}/audio/music.wav`, SFX = `${DIR}/audio/sfx.wav`;
-  if (existsSync(`${DIR}/audio/vo.wav`)) node(join(S, 'mix_vo.mjs'), [NAME]);
+  if (existsSync(`${DIR}/audio/vo.wav`)) node(join(S, 'mix_vo.mjs'), [NAME, ...['vo-vol', 'music-vol', 'sfx-vol', 'lufs'].flatMap((k) => (opt(k) ? ['--' + k, opt(k)] : []))]);
   else {
     const tail = ['-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-movflags', '+faststart', FINAL];
     const ins = ['-i', SILENT], parts = [];
@@ -180,8 +192,11 @@ if (CMD === 'render') {
       node(join(S, 'check.mjs'), [FINAL]);
     }
   }
-  if (draft) { renameSync(FINAL, `${DIR}/${NAME}_nhap.mp4`); console.log(`bản nháp: ${DIR}/${NAME}_nhap.mp4`); }
-  else console.log(`bản cuối: ${FINAL}`);
+  // gọn folder: mọi video kết quả (nháp / cuối / không tiếng) nằm trong out/<tên>/review/
+  const RV = `${DIR}/review`; mkdirSync(RV, { recursive: true });
+  const OUTV = draft ? `${RV}/${NAME}_nhap.mp4` : `${RV}/${NAME}.mp4`;
+  renameSync(FINAL, OUTV); renameSync(SILENT, `${RV}/silent.mp4`);
+  console.log(`${draft ? 'bản nháp' : 'bản cuối'}: ${OUTV}   (không tiếng: ${RV}/silent.mp4)`);
   process.exit(0);
 }
 

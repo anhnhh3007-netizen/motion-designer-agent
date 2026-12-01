@@ -1,6 +1,6 @@
 ---
 name: motion-scenes
-description: Viết các cảnh của một video motion graphics canvas theo Motion studio rules - mỗi cảnh là hàm S(u) của thời gian cục bộ, mọi mốc viết theo lưới nhịp (beat/down/hit), dùng các hàm có sẵn của template (spring, track, rng, riseWord, typeLine…), khai báo window.CUES cho tiếng hiệu ứng, kèm từ vựng chuyển động, ý tưởng chuyển cảnh, quy tắc chữ và các lỗi đã gặp. Dùng sau khi kịch bản/phân cảnh đã được duyệt và khung project đã dựng (motion-create), hoặc khi sửa hình của một video đã có.
+description: 'Viết các cảnh của một video motion graphics canvas theo Motion studio rules - mỗi cảnh là hàm S(u) của thời gian cục bộ, mọi mốc viết theo lưới nhịp (beat/down/hit), dùng các hàm có sẵn của template (spring, track, rng, riseWord, typeLine…), khai báo window.CUES cho tiếng hiệu ứng, kèm từ vựng chuyển động, ý tưởng chuyển cảnh, quy tắc chữ và các lỗi đã gặp. Chỉ dùng cho video canvas cũ (có <tên>.html với window.seek): sửa hình của video đó. Video mới dựng bằng Remotion qua motion-remotion, không dùng skill này (file references/craft.md vẫn là tài liệu tham khảo chung về nhịp và chuyển động).'
 ---
 
 # Viết các cảnh

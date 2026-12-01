@@ -32,6 +32,12 @@ dừng lại, báo người dùng thiếu gì, để làm gì, lệnh cài, và 
 | `node $X/sfx.mjs <video.mp4> [--cues c.json] --mux` | video bất kỳ: xem khung hình bằng ffmpeg, tạo SFX, trộn với tiếng gốc → `<tên>_sfx.mp4` |
 | `node $X/sfx.mjs --cues c.json --dur 15` | chỉ tổng hợp từ cue có sẵn |
 
+**Video Remotion của Motion studio:** cue khai báo trong `src/cues.ts` (cùng định dạng `window.CUES`, mỗi cue có
+`cause`, mốc lấy từ `wordAt` / `vo` / `onBeat`), kiểm bằng `node ~/.claude/skills/motion-remotion/scripts/rmx.mjs cues <tên>`
+(→ `out/<tên>/cues_decl.json`). Không chạy `sfx.mjs` tay: `rmx.mjs render` tự gọi
+`sfx.mjs silent.mp4 --cues cues_decl.json --beats beats.json` rồi trộn. Ở dưới, "`window.CUES` của trang" nghĩa là
+`src/cues.ts` với video Remotion.
+
 Tuỳ chọn: `--name`, `--out <thư mục>` (mặc định `out/<tên>`), `--beats <beats.json>` (mặc định
 `<out>/beats.json` nếu có), `--sounds <sounds.json>`, `--no-auto`, `--whoosh 0.7` (nhỏ cả lớp whoosh),
 `--sfx-vol`, `--orig-vol`. Kết quả: `cues.json` (mỗi cue có `why`), `audio/sfx.wav`, `sound_report.md`.
@@ -55,7 +61,7 @@ Các file: `sounds.mjs` (thư viện + bộ máy công thức tiếng), `autosou
    chưa có cue (cue khai báo luôn thắng), rồi khớp hit/phách nếu có `beats.json`.
 5. **Đọc `sound_report.md`** (bảng thời điểm / tiếng / sự kiện trên hình / độ to / vị trí / lý do) và sửa đến khi
    hết cảnh báo: vô cớ, bỏ sót, lệch bên, sai thứ bậc, quá dày. Chạy lại bước 4.
-6. **Giao:** với trang canvas, file `audio/sfx.wav` được trình render trộn cùng nhạc; với video, `--mux` cho ra
+6. **Giao:** với video Remotion và trang canvas, file `audio/sfx.wav` được trình render trộn cùng nhạc; với video, `--mux` cho ra
    `<tên>_sfx.mp4` ở −14 LUFS. Gửi kèm bảng hình ↔ tiếng. Nói rõ đã kiểm tra bằng số đo và thời điểm, **chưa nghe
    thử** (Claude không nghe được), và mời người dùng chỉ ra tiếng nào chưa hợp để chỉnh.
 

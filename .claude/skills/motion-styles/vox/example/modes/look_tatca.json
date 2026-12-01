@@ -1,0 +1,223 @@
+{
+ "mode": "free",
+ "mix": "tatca",
+ "seed": 11,
+ "pattern": "mỗi chương tự bốc (rút túi)",
+ "photoPattern": "mỗi chương tự bốc",
+ "stepText": "theo chương",
+ "threads": {},
+ "chapters": [
+  {
+   "id": "free-tatca:11:1",
+   "bg": {
+    "kind": "paper",
+    "color": "#F0EADF"
+   },
+   "dark": false,
+   "photo": "cut",
+   "tone": "bw",
+   "disc": "halo",
+   "overlay": {
+    "scanline": true,
+    "rgb": 0.0012,
+    "grain": 0.06,
+    "halftone": false
+   },
+   "transitions": [
+    "whip",
+    "push",
+    "blob"
+   ],
+   "dossier": true,
+   "theme": "#127CB9",
+   "_bgName": "paper",
+   "accent": "#F2E64B",
+   "alert": "#C8302A",
+   "label": {
+    "bg": "#F2E64B",
+    "fg": "#283242"
+   },
+   "ink": "#15151A",
+   "inkOnDark": "#F0EADF",
+   "sans": "Inter",
+   "sansWeight": 700,
+   "upper": true,
+   "serif": "LibreBodoni",
+   "serifScaleX": 1.0,
+   "key": "color",
+   "keyColor": "#7B0700",
+   "step": 1,
+   "overshoot": true
+  },
+  {
+   "id": "free-tatca:11:2",
+   "bg": {
+    "kind": "archive",
+    "color": "#C1C1C1",
+    "alt": "#090909"
+   },
+   "dark": true,
+   "photo": "card",
+   "tone": "bw",
+   "disc": "brush",
+   "overlay": {
+    "scanline": true,
+    "rgb": 0.0012,
+    "grain": 0.06,
+    "halftone": false
+   },
+   "transitions": [
+    "tear",
+    "blurcut",
+    "fly"
+   ],
+   "dossier": false,
+   "theme": "#467D57",
+   "_bgName": "archive-dark",
+   "accent": "#F0C800",
+   "alert": "#E02030",
+   "label": {
+    "bg": "#EBD648",
+    "fg": "#7B0700"
+   },
+   "ink": "#19372B",
+   "inkOnDark": "#F0EADF",
+   "sans": "BeVietnamPro",
+   "sansWeight": 900,
+   "upper": true,
+   "serif": "Fraunces",
+   "serifScaleX": 0.9,
+   "key": "brush",
+   "keyColor": "#100808",
+   "step": 5,
+   "overshoot": false
+  },
+  {
+   "id": "free-tatca:11:3",
+   "bg": {
+    "kind": "archive",
+    "color": "#C1C1C1",
+    "alt": "#090909"
+   },
+   "dark": false,
+   "photo": "archive",
+   "tone": "bw",
+   "disc": "none",
+   "overlay": {
+    "scanline": true,
+    "rgb": 0.0012,
+    "grain": 0.06,
+    "halftone": true
+   },
+   "transitions": [
+    "wipe",
+    "jump",
+    "blurcut"
+   ],
+   "dossier": false,
+   "theme": "#2B4C9B",
+   "_bgName": "archive",
+   "accent": "#F5B82E",
+   "alert": "#E23225",
+   "label": {
+    "bg": "#FEE38B",
+    "fg": "#5A0E08"
+   },
+   "ink": "#313224",
+   "inkOnDark": "#F0EADF",
+   "sans": "SpaceGrotesk",
+   "sansWeight": 700,
+   "upper": true,
+   "serif": "PlayfairDisplay",
+   "serifScaleX": 0.8,
+   "key": "serif",
+   "keyColor": "#E23225",
+   "step": 1,
+   "overshoot": true
+  },
+  {
+   "id": "free-tatca:11:4",
+   "bg": {
+    "kind": "charcoal",
+    "color": "#181718"
+   },
+   "dark": true,
+   "photo": "sticker",
+   "tone": "bw",
+   "disc": "brush",
+   "overlay": {
+    "scanline": false,
+    "rgb": 0,
+    "grain": 0,
+    "halftone": false
+   },
+   "transitions": [
+    "whip",
+    "fly",
+    "wipe"
+   ],
+   "dossier": true,
+   "theme": "#2E737A",
+   "_bgName": "charcoal",
+   "accent": "#EAD556",
+   "alert": "#A61C00",
+   "label": {
+    "bg": "#EBD648",
+    "fg": "#7B0700"
+   },
+   "ink": "#100808",
+   "inkOnDark": "#F0EADF",
+   "sans": "Oswald",
+   "sansWeight": 700,
+   "upper": true,
+   "serif": "LibreBodoni",
+   "serifScaleX": 1.0,
+   "key": "color",
+   "keyColor": "#EAD556",
+   "step": 6,
+   "overshoot": false
+  },
+  {
+   "id": "free-tatca:11:5",
+   "bg": {
+    "kind": "kraft",
+    "color": "#CEBFA3"
+   },
+   "dark": false,
+   "photo": "sticker",
+   "tone": "sepia",
+   "disc": "halo",
+   "overlay": {
+    "scanline": false,
+    "rgb": 0,
+    "grain": 0,
+    "halftone": false
+   },
+   "transitions": [
+    "tear",
+    "push",
+    "blob"
+   ],
+   "dossier": true,
+   "theme": "#76A581",
+   "_bgName": "kraft",
+   "accent": "#F5B82E",
+   "alert": "#E23225",
+   "label": {
+    "bg": "#FEE38B",
+    "fg": "#5A0E08"
+   },
+   "ink": "#19372B",
+   "inkOnDark": "#F0EADF",
+   "sans": "Archivo",
+   "sansWeight": 800,
+   "upper": true,
+   "serif": "PlayfairDisplay",
+   "serifScaleX": 0.8,
+   "key": "serif",
+   "keyColor": "#E23225",
+   "step": 6,
+   "overshoot": false
+  }
+ ]
+}

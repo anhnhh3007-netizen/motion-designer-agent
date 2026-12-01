@@ -1,0 +1,72 @@
+{
+ "mode": "free",
+ "seed": 7,
+ "pattern": "một nền + một chương ngắt",
+ "photoPattern": "luân phiên",
+ "stepText": "mượt 60 fps",
+ "threads": {
+  "accent": "#F2E64B",
+  "alert": "#C8302A",
+  "label": {
+   "bg": "#F2E64B",
+   "fg": "#283242"
+  },
+  "theme": "#2B4C9B",
+  "ink": "#100808",
+  "inkOnDark": "#F0EADF",
+  "sans": "Inter",
+  "sansWeight": 700,
+  "upper": true,
+  "serif": "PlayfairDisplay",
+  "serifScaleX": 0.8,
+  "key": "brush",
+  "keyColor": "#100808",
+  "step": 1,
+  "overshoot": true,
+  "transitions": [
+   "wipe",
+   "blob",
+   "jump"
+  ],
+  "dossier": true
+ },
+ "chapters": [
+  {
+   "id": "free:7:1",
+   "bg": {
+    "kind": "paper",
+    "color": "#F0EADF"
+   },
+   "dark": false,
+   "photo": "sticker",
+   "tone": "bw",
+   "disc": "halo",
+   "overlay": {
+    "scanline": false,
+    "rgb": 0,
+    "grain": 0,
+    "halftone": false
+   },
+   "_bgName": "paper"
+  },
+  {
+   "id": "free:7:2",
+   "bg": {
+    "kind": "charcoal",
+    "color": "#181718"
+   },
+   "dark": true,
+   "photo": "card",
+   "tone": "bw",
+   "disc": "halo",
+   "overlay": {
+    "scanline": false,
+    "rgb": 0,
+    "grain": 0,
+    "halftone": false
+   },
+   "_bgName": "charcoal",
+   "keyColor": "#100808"
+  }
+ ]
+}

@@ -1,19 +1,21 @@
 ---
 name: motion-audio
-description: Làm phần nhạc cho video motion graphics canvas của Motion studio - tổng hợp bài nhạc gốc bằng code (synth.mjs, 120 BPM hoặc tempo video mẫu, tối giản) hoặc dùng bài người dùng đưa, đo nhịp bằng beats.py (bpm, beats, downbeats, hits), căn lại hình theo beats.js, rồi chuyển sang skill sound-effects cho tiếng hiệu ứng. Dùng sau khi hình đã dựng (motion-scenes), khi đổi nhạc hay tempo, hoặc khi hình lệch nhịp. Không dùng cho video có voice over (dùng motion-voiceover).
+description: 'Làm phần nhạc cho video motion graphics của Motion studio (Remotion hoặc canvas) - tổng hợp bài nhạc gốc bằng code (synth.mjs, 120 BPM hoặc tempo video mẫu, tối giản) hoặc dùng bài người dùng đưa, đo nhịp bằng beats.py (bpm, beats, downbeats, hits), căn lại hình theo nhịp đo được (Remotion: rmx.mjs sync + onBeat; canvas: beats.js), rồi chuyển sang skill sound-effects cho tiếng hiệu ứng. Dùng sau khi hình đã dựng (motion-remotion, hoặc motion-scenes với video canvas cũ), khi đổi nhạc hay tempo, hoặc khi hình lệch nhịp. Không dùng cho video có voice over (dùng motion-voiceover).'
 ---
 
 # Nhạc → đo nhịp → căn lại hình
 
 Nếu đây không phải việc tiếp theo, nạp `motion-studio` (điểm vào, giữ bộ quy tắc và bộ công cụ `$S`).
-Làm **sau** khi hình đã dựng xong (`motion-scenes`). **Video có voice over:** làm theo `motion-voiceover`
-thay cho skill này.
+Làm **sau** khi hình đã dựng xong (`motion-remotion`; video canvas cũ: `motion-scenes`). **Video có voice over:**
+làm theo `motion-voiceover` thay cho skill này. `$R` = `~/.claude/skills/motion-remotion/scripts`. File `<tên>_music.mjs` do `rmx.mjs init`
+(hoặc `new_video.mjs`) tạo sẵn, ghi ra cùng chỗ `out/<tên>/audio/music.wav`.
 
 Quy tắc: **thay đổi trạng thái rơi vào beats. Khoảnh khắc lớn (logo, CTA) rơi vào downbeats. SFX rơi vào hits.**
 
 ## 1. Nhạc
 Sửa `<tên>_music.mjs`: bài gốc 120 BPM (hoặc tempo của video mẫu), tối giản và sạch, không pad synth chung
-chung, cùng timeline với hình (chép các mốc phách của `SCENES`, đoạn lắng, phách của logo sang file nhạc).
+chung, cùng timeline với hình (chép các mốc phách của cảnh, đoạn lắng, phách của logo sang file nhạc; Remotion:
+lấy mốc từ `src/Video.tsx` / `shotlist.md`, canvas: từ `SCENES`).
 Chạy `node <tên>_music.mjs` → `out/<tên>/audio/music.wav`; nó báo lỗi rõ ràng nếu bản mix bị câm.
 Có bài nhạc sẵn của người dùng thì chuyển bài đó thành `audio/music.wav` thay cho bước này.
 
@@ -46,12 +48,20 @@ Thiếu librosa thì dùng `node $S/beats.mjs out/<tên>/audio/music.wav --name 
   hoặc chạy lại với `--hit-pct` thấp hơn (mặc định 60) để giữ cả khởi âm nhẹ.
 
 ## 3. Căn lại hình
-Trang tự đọc `beats.js`, nên mọi mốc viết bằng `beat()/down()/hit()` tự dời theo nhịp đo được. Kiểm tra:
-thay đổi trạng thái nằm trên beats, logo/CTA trên downbeats; mốc nào còn viết bằng giây cố định thì đổi sang
-các hàm này. Chụp lại một strip quanh các điểm cắt (`node $S/contact.mjs <tên>.html --times …`).
+- **Remotion:** `node $R/rmx.mjs sync <tên>` đưa `beats.json` vào `BEATS` của `src/timing.gen.ts`; mốc viết bằng
+  `onBeat(t)` (của `src/time.ts`) tự rơi vào phách gần nhất. Chụp strip quanh các điểm cắt:
+  `node $R/rmx.mjs contact <tên> --times …`.
+- **Canvas cũ:** trang tự đọc `beats.js`, nên mọi mốc viết bằng `beat()/down()/hit()` tự dời theo nhịp đo được.
+  Strip: `node $S/contact.mjs <tên>.html --times …`.
+Kiểm tra: thay đổi trạng thái nằm trên beats, logo/CTA trên downbeats; mốc nào còn viết bằng giây cố định thì đổi
+sang các hàm trên.
 
 ## Bước tiếp
-Nạp `sound-effects` và làm theo quy trình của nó với trang `<tên>.html` (`node $X/sfx.mjs <tên>.html` tự đọc
+**Remotion:** nạp `sound-effects`, khai báo cue trong `src/cues.ts`, kiểm bằng `node $R/rmx.mjs cues <tên>`;
+`rmx.mjs render` tự chạy `sfx.mjs` (đọc `beats.json`) và trộn `music.wav` + `sfx.wav` về -14 LUFS (`--music-vol`,
+`--sfx-vol`). Sửa đến khi `sound_report.md` hết cảnh báo, rồi nạp `motion-critique`.
+
+**Canvas cũ:** nạp `sound-effects` và làm theo quy trình của nó với trang `<tên>.html` (`node $X/sfx.mjs <tên>.html` tự đọc
 `out/<tên>/beats.json` để khớp hit/phách), sửa đến khi `sound_report.md` hết cảnh báo. Chạy lại `sfx.mjs` sau mỗi
 lần hình, nhạc hoặc `beats.json` đổi. `render.mjs` sẽ trộn `music.wav` + `sfx.wav` (`--music-vol`, `--sfx-vol`)
 và chuẩn hoá -14 LUFS. Sau đó nạp `motion-critique`.

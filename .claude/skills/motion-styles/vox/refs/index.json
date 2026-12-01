@@ -1,0 +1,102 @@
+[
+  {
+    "id": "vox-01",
+    "kind": "link",
+    "source": "https://www.youtube.com/watch?v=Ve810FHZ1CQ",
+    "title": "Thin underwater cables hold the internet",
+    "note": "",
+    "added": "2026-11-23",
+    "rating": null,
+    "learned": true
+  },
+  {
+    "id": "vox-02",
+    "kind": "link",
+    "source": "https://www.youtube.com/watch?v=jCnWPbn-ZKo",
+    "title": "The Doomsday Clock, explained",
+    "note": "",
+    "added": "2026-11-23",
+    "rating": null,
+    "learned": true
+  },
+  {
+    "id": "vox-03",
+    "kind": "link",
+    "source": "https://www.youtube.com/watch?v=c8f6us-Sjlo",
+    "title": "How QWERTY conquered keyboards",
+    "note": "",
+    "added": "2026-11-23",
+    "rating": null,
+    "learned": true
+  },
+  {
+    "id": "vox-04",
+    "kind": "link",
+    "source": "https://www.youtube.com/watch?v=VJ86D_DtyWg",
+    "title": "The 1850s map that changed how we fight outbreaks",
+    "note": "",
+    "added": "2026-11-23",
+    "rating": null,
+    "learned": true
+  },
+  {
+    "id": "vox-05",
+    "kind": "link",
+    "source": "https://www.youtube.com/watch?v=YTOr8_ILqGw",
+    "title": "How leap year works",
+    "note": "",
+    "added": "2026-11-23",
+    "rating": null,
+    "learned": true
+  },
+  {
+    "id": "vox-06",
+    "kind": "link",
+    "source": "https://www.youtube.com/watch?v=vaNOuVgwPos",
+    "title": "The bridge design that helped win World War II",
+    "note": "",
+    "added": "2026-11-23",
+    "rating": null,
+    "learned": true
+  },
+  {
+    "id": "vox-07",
+    "kind": "link",
+    "source": "https://www.youtube.com/watch?v=tBkQAxt1JXA",
+    "title": "Why Common Core math problems look so weird",
+    "note": "",
+    "added": "2026-11-23",
+    "rating": null,
+    "learned": true
+  },
+  {
+    "id": "vox-08",
+    "kind": "file",
+    "source": "vox/refs/files/vox-08.mp4",
+    "title": "PinGrab_1795407575552.mp4 (bạn gửi)",
+    "note": "",
+    "added": "2026-11-23",
+    "rating": null,
+    "learned": true
+  },
+  {
+    "id": "vox-09",
+    "kind": "file",
+    "source": "vox/refs/files/vox-09.mp4",
+    "title": "PinGrab_1795407627957.mp4 (bạn gửi)",
+    "note": "",
+    "added": "2026-11-23",
+    "rating": null,
+    "learned": true
+  },
+  {
+    "id": "vox-10",
+    "kind": "file",
+    "source": "vox/refs/files/vox-10.mp4",
+    "title": "PinGrab_1795407685267.mp4 (bạn gửi)",
+    "note": "",
+    "added": "2026-11-23",
+    "rating": null,
+    "learned": true
+  }
+]

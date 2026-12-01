@@ -35,6 +35,10 @@ Skill Remotion được viết để "nhận ý tưởng → làm luôn". Ở đ
 | Tailwind, template SaaS, Lambda | Không dùng |
 
 ## Quy tắc dựng cảnh (hợp đồng render của studio, viết bằng Remotion)
+Gu của video nằm ở `out/<tên>/taste-brief.md` (tạo ở `motion-create` 1c; thiếu thì chạy `taste.py brief`, skill
+`motion-taste`). Đọc nó cùng `style_guide.md` trước khi viết cảnh: màu, chữ, chuyển cảnh, chuyển động, chất liệu lấy từ
+đó trước, rồi mới tới mặc định của style.
+
 Trước khi viết cảnh, đọc: `$D/remotion-markup/SKILL.md` (quy tắc chung), rồi theo nhu cầu của storyboard:
 
 | Cần | Đọc |
@@ -68,17 +72,24 @@ Bắt buộc:
 |---|---|
 | 0. Kiểm tra máy | `bash $S/check_env.sh`, thêm `ls ~/.motion-studio/remotion_lib/node_modules/@remotion/cli $D >/dev/null` (thiếu thì điểm dừng) |
 | 6. Font → dựng khung | `node $S/fontcheck.mjs "Font A" "Font B" --text "chữ có dấu"`, rồi `node $R/rmx.mjs init <tên> --w 1920 --h 1080 --fps 60 --dur <giây>` |
-| 2 / 9. Có lời, có nhạc | sau `vo_place.py` / `transcript.json` / `beats.py`: `node $R/rmx.mjs sync <tên>` (cập nhật `src/timing.gen.ts` và thời lượng) |
+| 2 / 9. Có lời, có nhạc | sau `vo_place.py` / `transcript.json` / `beats.py`: `node $R/rmx.mjs sync <tên>` (cập nhật `src/timing.gen.ts` và thời lượng). Giọng tạo bằng ElevenLabs: `transcript.json` tính theo giây của `vo_goc.wav`, `sync` tự dời từng từ theo cụm trong `vo.json`; transcript chép từ chính `vo.wav` thì thêm `--no-remap` |
 | 2. Audio của người dùng | audio là timeline gốc: chuyển nguyên file (không cắt, không đổi tốc độ) thành `out/<tên>/audio/vo.wav`; `out/<tên>/transcript.json` = mảng `{text, start, end}` (giây) → `sync` lấy mốc từ đó, thời lượng = độ dài `vo.wav` + 0,5 s |
-| 8. Khung chính (điểm dừng) | `node $R/rmx.mjs contact <tên> --times <mốc các shot chính>` → mở `strip.png` bằng Read; tuỳ chọn Studio chạy nền `npx remotion studio --no-open` |
+| 8. Khung chính (điểm dừng) | `node $R/rmx.mjs contact <tên> --times <mốc các shot chính>` → mở `out/<tên>/review/strip.png` bằng Read; tuỳ chọn Studio chạy nền `npx remotion studio --no-open` |
 | 9. SFX | viết `src/cues.ts`; `node $R/rmx.mjs cues <tên>` để kiểm tra; SFX được tạo trong lúc render |
-| 10. Bản nháp | `node $R/rmx.mjs render <tên> --draft 2>&1 \| grep -v "Rendered\|Encoded"` → `out/<tên>/<tên>_nhap.mp4`, rồi `node $R/rmx.mjs contact <tên> --video out/<tên>/<tên>_nhap.mp4 --out contact_nhap` |
+| 10. Bản nháp | `node $R/rmx.mjs render <tên> --draft 2>&1 \| grep -v "Rendered\|Encoded"` → `out/<tên>/review/<tên>_nhap.mp4`, rồi `node $R/rmx.mjs contact <tên> --video out/<tên>/review/<tên>_nhap.mp4 --out contact_nhap` |
 | 11. Tự chấm (`motion-critique`) | thay `contact.mjs` bằng: `rmx.mjs contact <tên>` (mỗi phách), `--times <cut-0.05,cut+0.02,…>`, `--phone`. Mở mọi ảnh bằng Read. Đọc `out/<tên>/sound_report.md` |
-| 12. Bản cuối (`motion-render`) | `node $R/rmx.mjs render <tên> 2>&1 \| grep -v "Rendered\|Encoded"` (chạy nền, 60 fps) → `out/<tên>/<tên>.mp4`; contact cuối bằng `--video` |
+| 12. Bản cuối (`motion-render`) | `node $R/rmx.mjs render <tên> 2>&1 \| grep -v "Rendered\|Encoded"` (chạy nền, 60 fps) → `out/<tên>/review/<tên>.mp4`; contact cuối bằng `--video`. Có voice over: `--vo-vol`, `--music-vol`, `--sfx-vol`, `--lufs` chuyển nguyên cho `mix_vo.mjs` |
 
-`rmx.mjs render` làm: Remotion render `--muted` → `out/<tên>/silent.mp4` → `src/cues.ts` → `sfx.mjs` (cue khai báo +
+`rmx.mjs render` làm: Remotion render `--muted` → `silent.mp4` → `src/cues.ts` → `sfx.mjs` (cue khai báo +
 cue tự động từ chuyển động; `--no-auto` để tắt) → có `audio/vo.wav` thì `mix_vo.mjs`, không thì nhạc + SFX về
 -14 LUFS → `check.mjs`. Không cần `render.mjs --dry`: lỗi code hiện ngay ở lệnh `contact` hoặc khi bundle.
+
+## Gọn folder
+- Mọi sheet của `rmx.mjs contact` (contact / strip / phone) nằm trong `out/<tên>/review/`; đặt `--out <tên>_r<N>` cho mỗi vòng.
+  Đổi phong cách hay làm lại lớn thì gom sheet cũ vào `review/<n>_<tên-giai-đoạn>/` trước khi chụp vòng mới.
+- Video kết quả cũng nằm trong `review/`: bản cuối `<tên>.mp4`, bản nháp `<tên>_nhap.mp4`, `silent.mp4` (rmx.mjs tự chuyển
+  sau khi trộn + `check.mjs`). Bản nháp hết dùng sau khi có bản cuối: hỏi người dùng trước khi xoá.
+- Giữ ở gốc `out/<tên>/` (script đọc đúng chỗ): `transcript.json`, `vo.json`, `beats.json`, `beats.js`, `cues_decl.json`, `cues.json`.
 
 ## Lỗi hay gặp
 - `remotion render lỗi` khi bundle: lỗi TypeScript / import. Đọc dòng lỗi, sửa, chạy lại `contact` trên 1 khung.

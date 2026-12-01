@@ -82,7 +82,7 @@ for (const c of cues) {
   if (!rec) { unknown.add(c.type); continue; }
   const x = render(rec, { pitch: c.pitch ?? 1, bright: c.bright ?? 1, len: c.len });
   let g = (c.gain ?? rec.gain ?? 0.4) * (c.vol ?? 1); if (c.type === 'whoosh') g *= WHOOSH;
-  place(x, ENDS_AT_T.has(c.type) ? c.t - x.length / SR : c.t, g, p0, p1);
+  place(x, ENDS_AT_T.has(c.type) || rec.ends ? c.t - x.length / SR : c.t, g, p0, p1); // rec.ends: tiếng dồn kết thúc đúng t
   count[c.type] = (count[c.type] || 0) + 1;
 }
 if (unknown.size) console.warn(`chưa có tiếng cho: ${[...unknown].join(', ')} -> thêm công thức (window.SOUNDS / --sounds), dùng type 'file', hoặc 'silence'`);

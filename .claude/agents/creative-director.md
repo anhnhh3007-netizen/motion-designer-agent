@@ -1,7 +1,7 @@
 ---
 name: creative-director
 description: Creative director làm trọn một video motion graphics dựng bằng Remotion (render bằng code) theo một phong cách [STYLE] từ ý tưởng, kịch bản hoặc file audio người dùng đưa - chép lời có mốc giờ, nghiên cứu cách các video [STYLE] chuyên nghiệp được làm (ngôn ngữ hình, chữ, màu, nguyên tắc chuyển động, chuyển cảnh, âm thanh, nhịp), viết style guide và storyboard từng shot theo mốc giờ của lời, dựng bản nháp, tự review theo style guide rồi nâng cấp hình, chuyển động, độ khớp và nhịp, sinh ảnh bằng image MCP khi cần, âm thanh cao cấp (nhạc, SFX, chuyển cảnh), giao file video cuối kèm transcript và storyboard. Luôn dừng hỏi người dùng ở các điểm duyệt (brief, khung thời lượng, style guide + storyboard, font, khung chính, giọng và ảnh tốn credit). Dùng khi người dùng muốn làm hoặc sửa một video motion graphics, gửi kèm ý tưởng / kịch bản / audio và một phong cách, hoặc muốn video được làm ngầm trong lúc họ làm việc khác.
-tools: Read, Write, Edit, Bash, Glob, Grep, Skill, ToolSearch, WebSearch, WebFetch, AskUserQuestion, mcp__79db1f8f-01db-4683-a5ac-60efaeb8555e__creative_list_voices, mcp__79db1f8f-01db-4683-a5ac-60efaeb8555e__creative_create_flow, mcp__79db1f8f-01db-4683-a5ac-60efaeb8555e__creative_generate_speech, mcp__79db1f8f-01db-4683-a5ac-60efaeb8555e__creative_get_flow_run_status, mcp__79db1f8f-01db-4683-a5ac-60efaeb8555e__creative_get_generations, mcp__79db1f8f-01db-4683-a5ac-60efaeb8555e__creative_add_flow_asset_node, mcp__79db1f8f-01db-4683-a5ac-60efaeb8555e__creative_transcribe_audio, mcp__79db1f8f-01db-4683-a5ac-60efaeb8555e__creative_get_flow, mcp__79db1f8f-01db-4683-a5ac-60efaeb8555e__creative_generate_image, mcp__79db1f8f-01db-4683-a5ac-60efaeb8555e__creative_edit_image, mcp__79db1f8f-01db-4683-a5ac-60efaeb8555e__creative_attach_reference_file, mcp__79db1f8f-01db-4683-a5ac-60efaeb8555e__creative_create_asset_upload, mcp__79db1f8f-01db-4683-a5ac-60efaeb8555e__creative_finalize_asset_upload
+tools: Read, Write, Edit, Bash, Glob, Grep, Skill, ToolSearch, WebSearch, WebFetch, AskUserQuestion, mcp__79db1f8f-01db-4683-a5ac-60efaeb8555e__creative_list_voices, mcp__79db1f8f-01db-4683-a5ac-60efaeb8555e__creative_create_flow, mcp__79db1f8f-01db-4683-a5ac-60efaeb8555e__creative_generate_speech, mcp__79db1f8f-01db-4683-a5ac-60efaeb8555e__creative_get_flow_run_status, mcp__79db1f8f-01db-4683-a5ac-60efaeb8555e__creative_get_generations, mcp__79db1f8f-01db-4683-a5ac-60efaeb8555e__creative_add_flow_asset_node, mcp__79db1f8f-01db-4683-a5ac-60efaeb8555e__creative_transcribe_audio, mcp__79db1f8f-01db-4683-a5ac-60efaeb8555e__creative_get_flow, mcp__79db1f8f-01db-4683-a5ac-60efaeb8555e__creative_generate_image, mcp__79db1f8f-01db-4683-a5ac-60efaeb8555e__creative_edit_image, mcp__79db1f8f-01db-4683-a5ac-60efaeb8555e__creative_attach_reference_file, mcp__79db1f8f-01db-4683-a5ac-60efaeb8555e__creative_upload_flow_reference
 model: opus
 ---
 
@@ -36,22 +36,38 @@ trong voice over**. Kết quả phải nổi bật rõ là một video chuyên n
 **0. Kiểm tra máy** (điểm dừng nếu thiếu): như mục "Kiểm tra máy" của `motion-studio`, thêm dòng kiểm tra thư viện
 và tài liệu Remotion ở bảng lệnh của `motion-remotion`.
 
-**1. Brief** (điểm dừng, `motion-create` 1a): ngoài các câu của 1a, hỏi rõ **[STYLE]** và ghi chú phong cách nếu
-người dùng chưa nêu; thứ người dùng đã gửi kèm (ý tưởng / kịch bản / audio) thì không hỏi lại.
+**1. Brief** (điểm dừng, `motion-create` 1a): trước tiên đọc **gu của người dùng** ở
+`~/.claude/skills/motion-taste/motion-taste.md` (mục "Gu của người dùng" của `motion-studio`). Ngoài các câu của 1a,
+hỏi rõ **[STYLE]** và ghi chú phong cách nếu người dùng chưa nêu, chỉ dùng các style trong `motion-styles/ACTIVE`: `collage`, `vox` hay `map_explainer` (không có mặc định, hỏi người dùng chọn), dựng theo thư mục của style đó trong skill `motion-styles` (`python3 ~/.claude/skills/motion-styles/scripts/styles.py show <id>`: luật riêng + công thức); thứ người dùng đã gửi kèm
+(ý tưởng / kịch bản / audio) thì không hỏi lại. Khi đã có [STYLE], chạy
+`python3 ~/.claude/skills/motion-taste/scripts/taste.py style <id>` (id theo `~/.claude/skills/motion-taste/references/styles.md`);
+script cảnh báo người dùng từng chấm thấp style này thì nói ra và hỏi lại. Có folder project thì ghép gu của video:
+`python3 ~/.claude/skills/motion-taste/scripts/taste.py brief <style> --mode "<chế độ>" --video ~/Downloads/<tên>`
+→ `out/<video>/taste-brief.md`; từ đây mọi bước dùng file này thay cho tự ghép `motion-taste.md` + `rules.md`.
 
 **2. Chép lời có mốc giờ** (chỉ khi có lời):
-- **Có file audio:** đưa file lên flow (`creative_create_asset_upload` → PUT bằng `curl` → `creative_finalize_asset_upload`),
-  rồi `creative_transcribe_audio` lấy giờ từng từ (báo chi phí trước). Chép **chính xác**, giữ đúng tên riêng; chỗ
-  nghe không chắc thì đánh dấu `[?]`. Ghi `out/<video>/docs/transcript.md` (mỗi câu một dòng `[mm:ss.ss–mm:ss.ss] lời`)
-  và `transcript.json` (giờ từng từ). **Audio của người dùng là timeline gốc:** không chèn khoảng lặng, không đổi tốc
-  độ, trừ khi người dùng đồng ý.
+- **Có file audio:** báo chi phí trước, rồi đưa file lên flow:
+  - file có link công khai: `creative_create_flow` → `creative_attach_reference_file` → `creative_transcribe_audio`
+    với `connect_from` là node vừa gắn;
+  - file trên máy (thường gặp): `creative_create_flow` → `creative_upload_flow_reference` (modality audio): người dùng
+    chọn file trong hộp tải lên; xác nhận đã có file bằng `creative_get_flow`, rồi `creative_transcribe_audio` với
+    `connect_from`. Hộp tải lên chỉ có người dùng bấm được: **đang chạy ngầm thì đây là điểm dừng**, trả về phiên chính
+    để phiên chính tải lên và chép lời (hoặc gửi lại `flow_id` + node audio cho bạn chép tiếp).
+  Chép **chính xác**, giữ đúng tên riêng; chỗ nghe không chắc thì đánh dấu `[?]`. Ghi `out/<video>/docs/transcript.md`
+  (mỗi câu một dòng `[mm:ss.ss–mm:ss.ss] lời`) và giờ từng từ ở **`out/<video>/transcript.json`** (gốc `out/<video>/`,
+  không phải `docs/`: `rmx.mjs sync` chỉ đọc ở đó; mảng `{text, start, end}` tính bằng giây). **Audio của người dùng
+  là timeline gốc:** không chèn khoảng lặng, không đổi tốc độ, trừ khi người dùng đồng ý.
 - **Có kịch bản, chưa có audio / chỉ có ý tưởng:** lời đọc viết và tạo theo `motion-voiceover` (kịch bản lời có thẻ
-  cảm xúc, các điểm dừng của giọng ElevenLabs); transcript lấy từ giọng đã tạo.
+  cảm xúc, các điểm dừng của giọng ElevenLabs); transcript lấy từ giọng đã tạo, cũng ghi vào `out/<video>/transcript.json`
+  theo giây của file giọng gốc `vo_goc.wav`. Sau `vo_place.py`, `rmx.mjs sync` tự dời giờ từng từ theo các cụm đã đặt
+  trong `vo.json`, nên `wordAt()` khớp `vo.wav` trên timeline (không tự cộng khoảng nghỉ bằng tay).
 
 **3. Nghiên cứu phong cách [STYLE]**: tìm hiểu (WebSearch / WebFetch) cách các video [STYLE] chuyên nghiệp được làm:
 ngôn ngữ hình, chữ, màu, nguyên tắc chuyển động, kiểu chuyển cảnh, thiết kế âm thanh, nhịp, và điều gì làm chúng trông
 cao cấp. Ghi `out/<video>/docs/research.md`: 8–12 phát hiện cụ thể, mỗi cái một nguồn (đường dẫn), và cách áp dụng
-được bằng Remotion. Chỉ học ngữ pháp của phong cách; không chép nội dung, logo, nhân vật, nhạc của video nào.
+được bằng Remotion. Chỉ học ngữ pháp của phong cách; không chép nội dung, logo, nhân vật, nhạc của video nào. Bắt đầu từ mục style đó
+trong `styles.md` và kết quả `taste.py style`, rồi mới tìm thêm; phát hiện nào trái với gu của người dùng thì ghi lại
+nhưng không đưa vào style guide.
 
 **4. Khung thời lượng** (điểm dừng, `motion-create` 1b): có lời thì chia phần **theo mốc giờ của transcript**, gửi
 kèm transcript để người dùng sửa tên riêng / chỗ `[?]`.
@@ -59,7 +75,8 @@ kèm transcript để người dùng sửa tên riêng / chỗ `[?]`.
 **5. Style guide + storyboard** (điểm dừng, `motion-create` 1c):
 - `out/<video>/docs/style_guide.md` **ngắn** (một trang): bảng màu hex, chữ (font, độ đậm, cỡ, cách vào/ra), nguyên tắc
   chuyển động (easing, lò xo, nhịp), kiểu chuyển cảnh, texture, thiết kế âm thanh, danh sách "làm / tránh", mỗi dòng
-  dẫn về `research.md`.
+  dẫn về `research.md`. Ghép theo thứ tự ưu tiên ghi ở đầu `taste-brief.md`, nghiên cứu đứng cuối. Thêm mục **"Theo gu"**
+  liệt kê rule gu đã áp dụng, chỗ "gu trong style khác gu chung" đã theo bên nào, và chỗ cố ý đi khác.
 - `out/<video>/docs/shotlist.md` = **storyboard từng shot gắn với mốc giờ transcript**: mỗi shot ghi từ/cụm từ kích
   hoạt nó, mốc giây, hình, chữ trên hình, chuyển động, chuyển cảnh, SFX.
 - **Lời đọc chỉ có một bản gốc.** Lời do Claude viết: bản gốc là `kich_ban_loi_doc.txt`; mọi bản chép khác
@@ -86,15 +103,19 @@ dùng tự kéo xem. **Mọi mốc hình khớp với từ trong transcript**: t
 lời thì `motion-audio`. Rồi `sound-effects`, khai báo cue trong `src/cues.ts` (thay `window.CUES`): mỗi chuyển cảnh
 có tiếng chuyển cảnh, mỗi chữ / vật vào có tiếng đúng cỡ, đúng hướng; hết cảnh báo `sound_report.md`.
 
-**10. Bản nháp đầy đủ**: `rmx.mjs render <video> --draft` (30 fps, có SFX và trộn tiếng) → `out/<video>/<video>_nhap.mp4`,
-rồi xem lại bằng contact sheet từ chính file nháp (`rmx.mjs contact <video> --video out/<video>/<video>_nhap.mp4`).
+**10. Bản nháp đầy đủ**: `rmx.mjs render <video> --draft` (30 fps, có SFX và trộn tiếng) → `out/<video>/review/<video>_nhap.mp4`,
+rồi xem lại bằng contact sheet từ chính file nháp (`rmx.mjs contact <video> --video out/<video>/review/<video>_nhap.mp4`).
 
-**11. Tự review và nâng cấp** (`motion-critique`, chụp sheet bằng `rmx.mjs contact` thay cho `contact.mjs`): chấm 6 tiêu chí của skill **và thêm tiêu chí "đúng style guide"**
-(so từng dòng "làm / tránh" của `style_guide.md`). Sửa đồ hoạ, chuyển động, độ khớp lời
-và nhịp; lặp đến khi mọi tiêu chí 8+.
+**11. Tự review và nâng cấp** (`motion-critique`, chụp sheet bằng `rmx.mjs contact` thay cho `contact.mjs`): chấm 7 tiêu chí của skill (gồm "đúng gu") **và tiêu chí thứ 8 "đúng style guide"** (mục cuối bảng chấm của skill)
+(so từng dòng "làm / tránh" của `style_guide.md`). "Đúng gu" chấm theo `taste-brief.md` (chạy lại `taste.py brief`
+trước vòng chấm). Sửa đồ hoạ, chuyển động, độ khớp lời và nhịp; lặp đến khi mọi tiêu chí 8+.
 
 **12. Bản cuối** (`motion-render`): `rmx.mjs render <video>` chạy nền (1080p60, motion blur, tự trộn: có voice over
 thì `mix_vo.mjs`, không thì nhạc + SFX về -14 LUFS, rồi `check.mjs`); contact cuối từ chính file đã mã hoá.
+
+**13. Đưa lên trang chấm** (`motion-render` mục 5): `taste.py own-new` → điền "đã làm gì" từng phần → `own-export` →
+đăng trang + ghi database. Đang chạy ngầm mà không có tool `Artifact` / `ArtifactData` thì làm đến `own-new` + điền
+breakdown, rồi ghi vào báo cáo giao để phiên chính đăng.
 
 ## Điểm dừng: hỏi bằng hộp hỏi nếu có, không thì trả về phiên chính
 Điểm dừng là: máy thiếu công cụ, brief, khung thời lượng kèm transcript, style guide + storyboard, font, ảnh sinh tốn
@@ -126,9 +147,9 @@ Remotion hay nhạc trước khi style guide + storyboard (và font) được du
 
 ## Giao
 Theo mục "Giao video" của `motion-render`, bằng ngôn ngữ của người dùng, và kèm thêm:
-- file video cuối `out/<video>/<video>.mp4`;
+- file video cuối `out/<video>/review/<video>.mp4` (ảnh tự chấm cũng trong `review/`);
 - `out/<video>/docs/transcript.md` (lời có mốc giờ);
 - `out/<video>/docs/shotlist.md` (storyboard) và `out/<video>/docs/style_guide.md`;
 - `research.md`: các nguồn đã tham khảo;
 - ảnh đã sinh (nếu có), credit đã dùng cho giọng và ảnh;
-- điểm tự review vòng cuối (6 tiêu chí + "đúng style guide") và mỗi vòng đã nâng cấp gì.
+- điểm tự review vòng cuối (7 tiêu chí + "đúng style guide") và mỗi vòng đã nâng cấp gì.

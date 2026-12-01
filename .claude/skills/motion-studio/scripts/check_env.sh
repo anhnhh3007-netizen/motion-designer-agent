@@ -39,7 +39,7 @@ else
 fi
 
 # skill cài ở mức người dùng (để dùng được ở mọi thư mục)
-for s in motion-studio motion-create motion-reference motion-remotion motion-scenes motion-audio motion-voiceover motion-critique motion-render sound-effects; do
+for s in motion-studio motion-create motion-reference motion-remotion motion-scenes motion-audio motion-voiceover motion-critique motion-render sound-effects motion-taste kich-ban-loi-doc; do
   if [ -e "$HOME/.claude/skills/$s/SKILL.md" ]; then ok "skill $s trong ~/.claude/skills"
   else opt "skill $s trong ~/.claude/skills (dùng được ở mọi thư mục)" "bản gốc skill phải nằm ở ~/.claude/skills/$s"; fi
 done

@@ -30,6 +30,28 @@ chuyển động quan trọng phải có tiếng hoặc được cố ý để i
 | Mỗi ký tự khi chữ tự gõ | `tick` | rất ngắn, rất nhỏ | −46 |
 
 Thứ bậc độ to: `thump > stamp > land > whoosh > pop > rise > toggle > swipe > click > shimmer > count > tick`.
+
+### Tiếng xúc giác (`TACTILE`, 22 tiếng, 2026-11-27)
+Tiếng vật thật (giấy, gỗ, nhựa, kim loại cơ) cho video kiểu tư liệu / cắt dán (style vox: bảng ánh xạ ở
+`motion-styles/vox/sound.md`). Mỗi tiếng có `tier` = tiếng cũ cùng bậc độ to (đã đo EBU R128, chỉnh gain cho khớp) và đứng
+ngay sau tiếng đó trong `LOUDNESS_ORDER`. Công thức dùng thêm `crackle` (chuỗi xung ngẫu nhiên có seed: giấy, băng dính,
+khoá kéo, phấn) và `trem` (rung biên độ: động cơ polaroid, đồng xu xoay); `ends: true` = tiếng kết thúc đúng thời điểm cue.
+
+| Tiếng | Sự kiện hình | Bậc |
+|---|---|---|
+| `drawer_slam` | khoảnh khắc lớn, câu kết | thump |
+| `breaker_on` | vào chương tối, bật màn hình lưu trữ | stamp |
+| `vhs_snap` | cắt sang cảnh lưu trữ, whip | land |
+| `page_flick` · `paper_tear` · `velcro_rip` · `cloth_swish` | push / lật trang · giấy xé · wipe khối màu · blob, bay xuyên | whoosh |
+| `shutter_snap` · `polaroid_eject` · `box_lid_pop` | ảnh chớp hiện, jump zoom · thẻ ảnh trượt ra · thẻ lớn bật mở | pop |
+| `match_strike` | dồn trước điểm nóng (kết thúc ở t) | rise |
+| `sticky_peel` · `switch_flick` | dán nhãn băng dính · hộp nhãn mở | toggle |
+| `paper_place` · `pencil_scratch` · `chalk_drag` · `zipper` | ảnh / giấy đặt xuống · nét vẽ tay · vệt tô, nét trên nền tối · dây đỏ chạy | swipe |
+| `button_click` · `wood_tap` | từ khoá bật · nhãn / số bật | click |
+| `typewriter_bell` · `coin_spin` | hết dòng gõ · bộ đếm số cuộn | shimmer |
+| `typewriter` | gõ từng ký tự | count |
+
+Nghe thử cả 22 tiếng: `~/Downloads/vox-tactile-sfx/out/vox-tactile-sfx/vox-tactile-sfx.mp4` (tên tiếng hiện trên hình).
 Tiếng nền không bao giờ lấn tiếng chính.
 
 ## 2. Thông số theo hình

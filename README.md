@@ -8,6 +8,12 @@ Agent `creative-director` nhận một ý tưởng, kịch bản hoặc file aud
 dừng lại hỏi người dùng ở mọi chỗ tốn công hoặc tốn tiền: brief, khung thời lượng, style guide + storyboard, font,
 khung chính, giọng đọc và ảnh sinh bằng AI.
 
+Từ bản 3 (12/2026), agent dựng theo **gu của người dùng** và một **thư viện phong cách**:
+- skill `motion-taste` (repo riêng) học gu qua từng vòng chấm video mẫu có thật, ghi thành rule có dẫn chứng;
+- skill `motion-styles` giữ luật, công thức dựng bằng Remotion và component dùng lại của từng phong cách. Đang bật:
+  `collage`, `vox`, `map_explainer` (file `ACTIVE`). Không có phong cách mặc định: brief không nêu thì agent hỏi.
+- Trước mỗi video, `taste.py brief` ghép gu chung với luật của phong cách được chọn thành một brief có thứ tự ưu tiên.
+
 ## Thành phần
 
 | Thành phần | Việc làm |
@@ -24,12 +30,15 @@ khung chính, giọng đọc và ảnh sinh bằng AI.
 | `.claude/skills/motion-critique/` | vòng tự chấm contact sheet đến 8+ mọi tiêu chí |
 | `.claude/skills/motion-render/` | chạy thử, render, kiểm tra, giao video |
 | `.claude/skills/kich-ban-loi-doc/` | kịch bản lời đọc có thẻ cảm xúc; `sync_loi.py` giữ lời đọc chỉ một bản gốc |
+| `.claude/skills/motion-styles/` | thư viện phong cách: mỗi style một thư mục (`STYLE.md` 11 mục, `rules.md`, `recipe.md`, phân tích video mẫu, component); `ACTIVE` liệt kê style đang bật |
+| [`motion-taste`](https://github.com/anhnhh3007-netizen/motion-taste) (repo riêng) | phỏng vấn gu theo vòng, `motion-taste.md` (rule gu), `taste.py brief` |
 | `remotion_lib/package.json` | danh sách gói Remotion để cài thư viện dùng chung |
 
 ## Quy trình 12 bước
 
 1. Kiểm tra máy; thiếu công cụ thì báo và hỏi trước khi cài.
-2. **Brief** ⏸: thời lượng, khổ hình, nơi đăng, phong cách, video mẫu, điều cần tránh.
+2. **Brief** ⏸: thời lượng, khổ hình, nơi đăng, phong cách (chọn trong các style đang bật; `vox` hỏi thêm chế độ),
+   video mẫu, điều cần tránh. Sau đó tạo brief theo gu (`taste.py brief`).
 3. Chép lời có mốc giờ (nếu người dùng gửi audio).
 4. Nghiên cứu phong cách: 8–12 phát hiện có nguồn.
 5. **Khung thời lượng** ⏸
@@ -60,7 +69,11 @@ Bước 3 tải khoảng 1 GB.
    mkdir -p ~/.claude/agents ~/.claude/skills
    cp ~/motion-designer-agent/.claude/agents/creative-director.md ~/.claude/agents/
    cp -R ~/motion-designer-agent/.claude/skills/* ~/.claude/skills/
+   git clone https://github.com/anhnhh3007-netizen/motion-taste.git ~/.claude/skills/motion-taste
    ```
+
+   `motion-taste.md` trong repo đó là gu của tác giả. Muốn agent làm theo gu của bạn, nói với Claude
+   "phỏng vấn gu" để bắt đầu vòng chấm mẫu đầu tiên.
 
 3. Cài thư viện dùng chung vào `~/.motion-studio`:
 
@@ -105,3 +118,7 @@ Chạy agent trực tiếp thì nó hỏi bằng hộp có nút bấm; khi phiê
 - Claude không nghe được âm thanh: tiếng được kiểm tra bằng số đo (độ to, đỉnh âm, giờ từng từ), không phải bằng tai.
 - Remotion miễn phí cho cá nhân và công ty tối đa 3 người; công ty lớn hơn cần mua license của Remotion.
 - Remotion chính thức hỗ trợ macOS 15 trở lên; trên macOS 14 các bước dựng, render và motion blur đã chạy được.
+- Video mẫu tham khảo của người khác chỉ được ghi bằng link và phân tích chữ; file video và khung hình trích từ
+  video mẫu (`*/refs/files/`, `*/refs/deep/*/frames|shots|cuts/`) không đưa lên repo.
+- Video tin tức dùng ảnh giấy phép mở (Wikimedia Commons, ảnh vệ tinh NASA) phải ghi tác giả và giấy phép trong
+  video và phần mô tả khi đăng.

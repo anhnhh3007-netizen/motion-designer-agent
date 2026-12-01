@@ -26,6 +26,7 @@ hình minh hoạ, cảnh quay, nhạc, giọng nói của nó.
    bất kỳ dòng code nào. Chạy như agent thì kết thúc lượt ở đây với hai file làm báo cáo.
 
 ## Bước tiếp
-Sau khi được OK: `motion-create` bước 2 (dựng khung, token lấy từ style guide) → `motion-scenes`. Ở
+Sau khi được OK: `motion-create` bước 2 (chọn font, dựng khung bằng `rmx.mjs init`, màu/font lấy từ style guide) →
+`motion-remotion` (video canvas cũ: `motion-scenes`). Ở
 `motion-critique`, tiêu chí "đúng thương hiệu" chấm thành "đúng phong cách" (xem mục 5 của
 `references/reference-style.md`).
